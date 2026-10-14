@@ -12,6 +12,7 @@ in
     firefox
     vscodium
     kitty
+    obsidian
   ];
 
   imports =
