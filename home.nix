@@ -13,6 +13,9 @@ in
     vscodium
     kitty
     obsidian
+
+    yazi
+    pavucontrol
   ];
 
   imports =
