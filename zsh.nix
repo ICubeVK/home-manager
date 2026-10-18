@@ -1,5 +1,6 @@
 { pkgs, ... }:
-
+let user = "icubevk";
+in 
 {
   # Ensure zsh is installed for your user
   home.packages = with pkgs; [
@@ -30,7 +31,7 @@
       grep = "grep --color=auto";
 
       nrs = "sudo nixos-rebuild switch --flake /etc/nixos#citadel --impure && source ~/.zshrc";
-      hrs = "home-manager switch --flake $HOME/.config/home-manager#icubevk && source ~/.zshrc";
+      hrs = "home-manager switch --flake $HOME/.config/home-manager#${user} --impure && source ~/.zshrc";
 
       nsh = "nix shell nixpkgs#";
     };
