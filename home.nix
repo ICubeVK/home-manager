@@ -22,6 +22,7 @@ in
   [
     ./hyprland.nix
     ./zsh.nix
+    ./serpantinum.nix
   ];
 
   # Let Home Manager manage itself

@@ -7,11 +7,13 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    serpantinum.url = "github:ilyamiro/serpantinum";
   };
 
   outputs = { 
     nixpkgs, 
-    home-manager, 
+    home-manager,
+    serpantinum,
     ... 
   }: {
     homeConfigurations."icubevk" = home-manager.lib.homeManagerConfiguration {
@@ -19,6 +21,7 @@
         system = "x86_64-linux";
         config.allowUnfree = true;
       };
+      extraSpecialArgs = { inherit serpantinum; };
       modules = [
         ./home.nix
       ];
