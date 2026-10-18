@@ -14,7 +14,7 @@ in
   };
 
   xdg.configFile."hypr" = {
-    source = /home/${user}/.config/hypr;
+    source = /home/${user}/.config/home-manager/dotfiles/hypr;
     recursive = true;
   };
 
