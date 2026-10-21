@@ -9,13 +9,14 @@ in
 
   # Put user-level packages here
   home.packages = with pkgs; [
+    # TUI
+    yazi
+
+    # GUI
     firefox
     vscodium
     kitty
     obsidian
-
-    yazi
-    pavucontrol
   ];
 
   imports =
