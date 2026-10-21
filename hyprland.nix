@@ -13,11 +13,6 @@ in
     systemd.enable = false;
   };
 
-  xdg.configFile."hypr" = {
-    source = ./dotfiles/hypr;
-    recursive = true;
-  };
-
   /* theme
   gtk = {
     enable = true;
