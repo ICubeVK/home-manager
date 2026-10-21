@@ -17,6 +17,7 @@ in
     vscodium
     kitty
     obsidian
+    prismlauncher
   ];
 
   imports =
