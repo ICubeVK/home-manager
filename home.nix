@@ -9,6 +9,13 @@ in
 
   # Put user-level packages here
   home.packages = with pkgs; [
+    # style
+    kdePackages.breeze
+    kdePackages.breeze-icons
+    kdePackages.qt6ct
+    libsForQt5.qt5ct
+    libsForQt5.qtstyleplugin-kvantum
+
     # TUI
     yazi
 
@@ -20,11 +27,11 @@ in
     prismlauncher
   ];
 
-  imports =
-  [
+  imports = [
     ./hyprland.nix
     ./zsh.nix
     ./serpantinum.nix
+    ./qt.nix
   ];
 
   # Let Home Manager manage itself
