@@ -26,6 +26,7 @@ in
     kitty
     obsidian
     prismlauncher
+    kdePackages.filelight
   ];
 
   imports = [
