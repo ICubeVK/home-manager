@@ -3,8 +3,6 @@
 let user = "icubevk";
 in
 {
-  programs.kitty.enable = true; # required for the default Hyprland config
-
   # Enable and configure Hyprland
   wayland.windowManager.hyprland = {
     enable = true;
