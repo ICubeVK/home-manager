@@ -54,10 +54,16 @@ check-notifications() {
     "nix store garbage collection"
 
   make_reminder_task "nfu" 604800 \
-    "🧹 Running flake store update..." \
-    "✨ flake.nix.lock updated and reminder reset for next week!" \
+    "🧹 Running nixos's flake store update..." \
+    "✨ flake.lock updated and reminder reset for next week!" \
     "sudo nix flake update --flake /etc/nixos" \
     "nixos flake store update"
+
+  make_reminder_task "hfu" 604800 \
+    "🧹 Running hm's flake store update..." \
+    "✨ flake.lock updated and reminder reset for next week!" \
+    "sudo nix flake update --flake $HOME/.config/home-manager" \
+    "hm flake store update"
 
   make_reminder_task "ncg" 604800 \
     "🧹 Removing old generations..." \
