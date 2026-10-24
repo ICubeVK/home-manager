@@ -18,6 +18,7 @@ in
 
     # TUI
     yazi
+    btop
 
     # GUI
     firefox
