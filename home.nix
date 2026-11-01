@@ -27,6 +27,7 @@ in
     kitty
     obsidian
     prismlauncher
+    mcpelauncher-ui-qt
     kdePackages.filelight
   ];
 
