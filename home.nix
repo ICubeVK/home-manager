@@ -20,6 +20,7 @@ in
     # TUI
     yazi
     btop
+    llama-cpp-vulkan
 
     # GUI
     firefox
