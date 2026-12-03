@@ -40,6 +40,8 @@ in
     prismlauncher
     mcpelauncher-ui-qt
     kdePackages.filelight
+    simple-scan
+    gimp
   ];
 
   imports = [
