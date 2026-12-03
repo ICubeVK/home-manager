@@ -59,15 +59,19 @@ in
       # Make word boundaries behave like standard bash/bash-style (stop at slashes, dots, etc.)
       WORDCHARS='*?_-.[]~=/&;!#$%^(){}<>'
 
-      # Ctrl + Backspace to delete word backwards
-      bindkey '^[[127;5u' backward-kill-word
-
-      # Ctrl + Delete to delete word forwards
-      bindkey '^[[3;5~' kill-word
-
-      # Ctrl + Left / Right Arrow to jump words
+      # Ctrl + arrows and Alt + arrows (word movement)
       bindkey '^[[1;5C' forward-word
       bindkey '^[[1;5D' backward-word
+
+      # Ctrl + Backspace / Ctrl + Delete (delete word)
+      bindkey '^H' backward-kill-word
+      bindkey '^[[3;5~' kill-word
+
+      # Home / End
+      bindkey '^[[H' beginning-of-line
+      bindkey '^[[F' end-of-line
+      bindkey '^[[1~' beginning-of-line
+      bindkey '^[[4~' end-of-line
 
       source "$HOME/.config/home-manager/scripts/zsh-init.sh"
     '';
