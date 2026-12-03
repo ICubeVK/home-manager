@@ -16,6 +16,7 @@ in
     libsForQt5.qt5ct
     libsForQt5.qtstyleplugin-kvantum
     ubuntu-sans
+    adw-gtk3
 
     # tools
     uv
