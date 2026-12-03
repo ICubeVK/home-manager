@@ -17,10 +17,20 @@ in
     libsForQt5.qtstyleplugin-kvantum
     ubuntu-sans
 
+    # tools
+    uv
+    python3
+
+    # tools for samba on dolphin
+    kdePackages.kio
+    kdePackages.kio-extras
+    kdePackages.kio-fuse
+
     # TUI
     yazi
     btop
     llama-cpp-vulkan
+    stable-diffusion-cpp-vulkan # https://github.com/leejet/stable-diffusion.cpp
 
     # GUI
     firefox
