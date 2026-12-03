@@ -5,7 +5,7 @@ in
   # Home Manager needs a bit of info about you and the state version
   home.username = user;
   home.homeDirectory = "/home/${user}";
-  home.stateVersion = "26.05"; # Match your current NixOS version
+  home.stateVersion = "27.05"; # Match your current NixOS version
 
   # Put user-level packages here
   home.packages = with pkgs; [
