@@ -36,7 +36,7 @@ in
       nfs = "sudo nixos-rebuild switch --flake /etc/nixos#citadel --impure && source ~/.zshrc";
       hfs = "home-manager switch --flake $HOME/.config/home-manager#${user} --impure && source ~/.zshrc";
 
-      nsh = "nix shell nixpkgs#";
+      nsh = "nix shell";
     };
 
     oh-my-zsh = {
