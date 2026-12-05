@@ -18,10 +18,6 @@ in
     ubuntu-sans
     adw-gtk3
 
-    # tools
-    uv
-    python3
-
     # tools for samba on dolphin
     kdePackages.kio
     kdePackages.kio-extras
