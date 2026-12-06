@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-let user = "icubevk";
-in 
+{ pkgs, user, host, ... }:
 {
   # Ensure zsh is installed for your user
   home.packages = with pkgs; [
@@ -33,7 +31,7 @@ in
       nrs = "sudo nixos-rebuild switch /etc/nixos --impure && source ~/.zshrc";
       hrs = "home-manager switch --impure && source ~/.zshrc";
 
-      nfs = "sudo nixos-rebuild switch --flake /etc/nixos#citadel --impure && source ~/.zshrc";
+      nfs = "sudo nixos-rebuild switch --flake /etc/nixos#${host} --impure && source ~/.zshrc";
       hfs = "home-manager switch --flake $HOME/.config/home-manager#${user} --impure && source ~/.zshrc";
 
       nsh = "nix shell";

@@ -1,6 +1,4 @@
-{ serpantinum, ... }:
-let user = "icubevk";
-in 
+{ serpantinum, user, ... }:
 {
   imports = [
     serpantinum.homeManagerModules.default

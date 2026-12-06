@@ -1,6 +1,4 @@
-{ pkgs, ... }: 
-let user = "icubevk";
-in
+{ pkgs, user, ... }:
 {
   # Home Manager needs a bit of info about you and the state version
   home.username = user;

@@ -1,7 +1,4 @@
-{ pkgs, ...}:
-
-let user = "icubevk";
-in
+{ ... }:
 {
   # Enable and configure Hyprland
   wayland.windowManager.hyprland = {

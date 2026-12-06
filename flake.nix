@@ -14,14 +14,21 @@
     nixpkgs, 
     home-manager,
     serpantinum,
-    ... 
-  }: {
-    homeConfigurations."icubevk" = home-manager.lib.homeManagerConfiguration {
+    ... }: 
+  let 
+    username = "icubevk";
+    hostname = "citadel";
+  in {
+    homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
       pkgs = import nixpkgs {
         system = "x86_64-linux";
         config.allowUnfree = true;
       };
-      extraSpecialArgs = { inherit serpantinum; };
+      extraSpecialArgs = { 
+        inherit serpantinum;
+        user = username;
+        host = hostname;
+      };
       modules = [
         ./home.nix
       ];
