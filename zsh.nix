@@ -1,6 +1,5 @@
 { pkgs, user, host, ... }:
 {
-  # Ensure zsh is installed for your user
   home.packages = with pkgs; [
     zsh-autosuggestions
     zsh-syntax-highlighting
@@ -10,12 +9,10 @@
   programs.zsh = {
     enable = true;
 
-    # Fish-like features
+    # Quality of life options
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
-
-    # Quality of life options
     history = {
       size = 10000;
       path = "$HOME/.zsh_history";
@@ -89,5 +86,13 @@
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
+  };
+
+  # Manage environment variables based on directory context (.envrc)
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;           # Enables fast caching & GC-root protection for Nix flakes
+    config.global.hide_env_diff = true;
   };
 }

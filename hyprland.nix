@@ -3,29 +3,8 @@
   # Enable and configure Hyprland
   wayland.windowManager.hyprland = {
     enable = true;
-    /*If you use the Home Manager module, make sure to disable systemd
-      integration, as it conflicts with UWSM.*/
+
+    # disabling systemd integration, it conflicts with UWSM.
     systemd.enable = false;
   };
-
-  /* theme
-  gtk = {
-    enable = true;
-
-    theme = {
-      package = pkgs.flat-remix-gtk;
-      name = "Flat-Remix-GTK-Grey-Darkest";
-    };
-
-    iconTheme = {
-      package = pkgs.adwaita-icon-theme;
-      name = "Adwaita";
-    };
-
-    font = {
-      name = "Sans";
-      size = 11;
-    };
-  };
-  */
 }
