@@ -73,6 +73,15 @@ in
       bindkey '^[[1~' beginning-of-line
       bindkey '^[[4~' end-of-line
 
+      nix() {
+        if [[ "$1" == "develop" ]]; then
+          shift
+          command nix develop -c "$SHELL" "$@"
+        else
+          command nix "$@"
+        fi
+      }
+
       source "$HOME/.config/home-manager/scripts/zsh-init.sh"
     '';
   };
