@@ -24,13 +24,15 @@ Nothing yet, but maybe I'll add something.
 | **Starship**       | Cross-shell prompt engine for fast, beautiful prompts                    | [GitHub](https://github.com/starship/starship) \| [Docs](https://starship.rs/) |
 | **Direnv**         | Environment variable management based on directory context               | [GitHub](https://github.com/direnv/direnv) |
 
-> [!NOTE] Other packages can be found in [packages.md](packages.md)  
+> [!NOTE] 
+> Other packages can be found in [packages.md](packages.md)  
 
 ## Usage
 
 ### Installation
 
-> [!CAUTION] Please back up your files before!
+> [!CAUTION] 
+> Please back up your files before!
 
 ```bash
 # Clone or copy this configuration to ~/.config/home-manager/
