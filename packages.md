@@ -25,6 +25,11 @@
 - **btop** - Modern resource monitor
 - **eza** - Modern `ls` replacement with icons, used in `ll` zsh alias
 
+### Shell & Terminal Configuration
+- **oh-my-zsh** - Zsh framework providing plugins and themes
+- **starship** - Cross-shell prompt engine for fast, beautiful prompts
+- **direnv** - Environment variable management based on directory context
+
 ### AI/ML Tools
 - **llama-cpp-vulkan** - LLM inference engine via Vulkan
 - **stable-diffusion-cpp-vulkan** - AI image generation (stable diffusion via Vulkan)

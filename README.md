@@ -7,6 +7,23 @@ This is a standalone Home Manager configuration for `icubevk`, managed as a Nix 
 
 The configuration is designed to be reproducible, portable, and declarative - everything is defined in Nix expressions (except that zsh-init script) and can be applied consistently across systems.
 
+## Table of contents
+- [Overview](#overview)
+- [Screenshots](#screenshots)
+- [What do you get?](#what-do-you-get)
+- [Usage](#usage)
+    - [Prerequisites](#prerequisites)
+        - [Required Packages](#required-packages)
+        - [Required Settings](#required-settings)
+    - [Installation](#installation)
+    - [Post-Installation](#post-installation)
+- [Aliases](#aliases)
+    - [From zsh.nix](#aliases-from-zshnix)
+    - [From zsh-init.sh](#aliases-from-zsh-initsh)
+- [Contributing](#contributing)
+- [License](#license)
+- [Useful Links](#useful-links)
+
 ## Screenshots
 Coming soon! (are they needed?)
 
@@ -15,34 +32,37 @@ Coming soon! (are they needed?)
 |---------------------|--------------------------------------------------------------------------|---------------|
 | **Hyprland**        | Wayland compositor providing window management and compositing           | [GitHub](https://github.com/hyprwm/Hyprland) \| [Wiki](https://wiki.hyprland.org/) |
 | **Serpantinum**     | Desktop shell built on Serpentine with custom enhancements               | [GitHub](https://github.com/ilyamiro/serpantinum) |
-| **Zsh**             | Command-line shell with advanced features                                | [GitHub](https://github.com/zsh-users/zsh) |
 | **oh-my-zsh**       | Zsh framework providing plugins and themes                               | [GitHub](https://github.com/ohmyzsh/ohmyzsh) |
 | **Starship**        | Cross-shell prompt engine for fast, beautiful prompts                    | [GitHub](https://github.com/starship/starship) \| [Docs](https://starship.rs/) |
 | **Direnv**          | Environment variable management based on directory context               | [GitHub](https://github.com/direnv/direnv) |
 
 > [!NOTE] 
-> Other packages can be found in [packages.md](packages.md)  
+> The complete list of packages can be found in [packages.md](packages.md)  
 
 ## Usage
 
 ### Prerequisites
 
-- **Nix 2.4 or later** - [Guide here](https://nixos.org/download.html).
-- **`nix-command` and `flakes` experimental features**:
-   - **For standalone Nix** (non-NixOS): Add to `~/.config/nix/nix.conf`:
-      ```
-      experimental-features = nix-command flakes
-      ```
-      > [!NOTE] 
-      > This setup includes **aliases** for NixOS management, 
-      > remove them manually if you do not need them
+#### Required Packages
 
-   - **For NixOS**: Add to `configuration.nix`:
-      ```nix
-      nix.settings.experimental-features = "nix-command flakes";
-      ```
-- **Home Manager** - [Manual](https://nix-community.github.io/home-manager/installation.html#ch-installation)
+| Package            | Purpose                                       | Documentation |
+|--------------------|-----------------------------------------------|---------------|
+| **Nix**            | Package manager and NixOS infrastructure      | [Download Guide](https://nixos.org/download.html) |
+| **Home Manager**   | Nix module for user environment configuration | [Installation Manual](https://nix-community.github.io/home-manager/installation.html#ch-installation) |
+| **zsh**            | Shell for the configuration                   | [GitHub](https://github.com/zsh-users/zsh) |
 
+#### Required Settings
+
+**`nix-command` and `flakes` experimental features**:
+
+- **For standalone Nix** (non-NixOS): Add to `~/.config/nix/nix.conf`:
+	```
+	experimental-features = nix-command flakes
+	```
+- **For NixOS**: Add to `configuration.nix`:
+	```nix
+	nix.settings.experimental-features = "nix-command flakes";
+	```
 
 
 ### Installation
@@ -69,11 +89,17 @@ home-manager switch --flake $HOME/.config/home-manager#$USER
 After applying the configuration:
 
 ```bash
-# Source the shell to apply environment changes
+# Open zsh or source the shell to apply environment changes
+zsh
 source ~/.zshrc
 
 # If you see terminal notifications, the setup is completed!
 ```
+
+> [!CAUTION] 
+> **Applying this Home Manager configuration will NOT change your default shell.**
+> 
+> The `programs.zsh.enable = true;` setting in `zsh.nix` only configures zsh for the user's environment once zsh is already your default shell.
 
 ## Aliases
 Shortcuts to useful commands in zsh.
@@ -99,6 +125,10 @@ Shortcuts to useful commands in zsh.
 | `ncg` | Remove NixOS/home-manager generations older than 30 days         | `home-manager expire-generations '-30 days' && sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 30d` |
 | `col` | Clear journal logs older than 30 days                            | `sudo journalctl --vacuum-time=30d` |
 | `fsa` | Audit failed services                                            | `systemctl --failed` |
+
+> [!NOTE] 
+> This setup includes **aliases** for NixOS management, 
+> remove them manually if you do not need them
 
 ## Contributing
 
