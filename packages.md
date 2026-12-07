@@ -1,3 +1,4 @@
+> [!NOTE]
 > (this one was made by Qwen because it would be tedious and a waste of time to do it by hand)
 
 ## Packages organized by importance and functionality:

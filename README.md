@@ -5,29 +5,45 @@
 ## Overview
 This is a standalone Home Manager configuration for `icubevk`, managed as a Nix flake. It defines my personal development environment, including my Wayland compositor (Hyprland), desktop shell (Serpantinum), and a carefully curated selection of tools and applications.
 
-The configuration is designed to be reproducible, portable, and declarative - everything is defined in Nix expressions and can be applied consistently across systems.
+The configuration is designed to be reproducible, portable, and declarative - everything is defined in Nix expressions (except that zsh-init script) and can be applied consistently across systems.
 
 ## Screenshots
-Nothing yet, but maybe I'll add something.
+Coming soon! (are they needed?)
 
-## Main Tech Stack
-
-| Tool               | Description                                                              | Docs |
-|--------------------|--------------------------------------------------------------------------|---------------|
-| **NixOS**          | Package management and system configuration                              | [Manual](https://nixos.org/manual/nixos/stable/) |
-| **Nix**            | Package manager for Linux - declarative, reproducible package management | [Manual](https://nixos.org/manual/nix/stable/) |
-| **Home Manager**   | User-level package and environment management                            | [Docs](https://home-manager.page/) |
-| **Hyprland**       | Wayland compositor providing window management and compositing           | [GitHub](https://github.com/hyprwm/Hyprland) \| [Wiki](https://wiki.hyprland.org/) |
-| **Serpantinum**    | Desktop shell built on Serpentine with custom enhancements               | [GitHub](https://github.com/ilyamiro/serpantinum) |
-| **Zsh**            | Command-line shell with advanced features                                | [GitHub](https://github.com/zsh-users/zsh) |
-| **oh-my-zsh**      | Zsh framework providing plugins and themes                               | [GitHub](https://github.com/ohmyzsh/ohmyzsh) |
-| **Starship**       | Cross-shell prompt engine for fast, beautiful prompts                    | [GitHub](https://github.com/starship/starship) \| [Docs](https://starship.rs/) |
-| **Direnv**         | Environment variable management based on directory context               | [GitHub](https://github.com/direnv/direnv) |
+## What do you get?
+| Package / extension | Description                                                              | Docs |
+|---------------------|--------------------------------------------------------------------------|---------------|
+| **Hyprland**        | Wayland compositor providing window management and compositing           | [GitHub](https://github.com/hyprwm/Hyprland) \| [Wiki](https://wiki.hyprland.org/) |
+| **Serpantinum**     | Desktop shell built on Serpentine with custom enhancements               | [GitHub](https://github.com/ilyamiro/serpantinum) |
+| **Zsh**             | Command-line shell with advanced features                                | [GitHub](https://github.com/zsh-users/zsh) |
+| **oh-my-zsh**       | Zsh framework providing plugins and themes                               | [GitHub](https://github.com/ohmyzsh/ohmyzsh) |
+| **Starship**        | Cross-shell prompt engine for fast, beautiful prompts                    | [GitHub](https://github.com/starship/starship) \| [Docs](https://starship.rs/) |
+| **Direnv**          | Environment variable management based on directory context               | [GitHub](https://github.com/direnv/direnv) |
 
 > [!NOTE] 
 > Other packages can be found in [packages.md](packages.md)  
 
 ## Usage
+
+### Prerequisites
+
+- **Nix 2.4 or later** - [Guide here](https://nixos.org/download.html).
+- **`nix-command` and `flakes` experimental features**:
+   - **For standalone Nix** (non-NixOS): Add to `~/.config/nix/nix.conf`:
+      ```
+      experimental-features = nix-command flakes
+      ```
+      > [!NOTE] 
+      > This setup includes **aliases** for NixOS management, 
+      > remove them manually if you do not need them
+
+   - **For NixOS**: Add to `configuration.nix`:
+      ```nix
+      nix.settings.experimental-features = "nix-command flakes";
+      ```
+- **Home Manager** - [Manual](https://nix-community.github.io/home-manager/installation.html#ch-installation)
+
+
 
 ### Installation
 
@@ -35,7 +51,7 @@ Nothing yet, but maybe I'll add something.
 > Please back up your files before!
 
 ```bash
-# Clone or copy this configuration to ~/.config/home-manager/
+# Clone this configuration to ~/.config/home-manager/
 mkdir -p ~/.config/home-manager
 cd ~/.config/home-manager
 nix flake clone github:icubevk/home-manager --dest ~/.config/home-manager
@@ -60,7 +76,7 @@ source ~/.zshrc
 ```
 
 ## Aliases
-
+Shortcuts to useful commands in zsh.
 ### From zsh.nix
 
 | Alias  | Description                                                     | Full command |
@@ -86,7 +102,8 @@ source ~/.zshrc
 
 ## Contributing
 
-It's my own daily setup, so i don't accept contribuions. (You can suggest stuff I should try tho)
+This is my personal daily setup, so I don't accept contributions. However, you can suggest things I should try!
+
 
 ## License
 
