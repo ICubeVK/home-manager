@@ -22,7 +22,7 @@
 
     # Custom aliases
     shellAliases = {
-      ll = "eza -la --icons";
+      ls = "eza -h --icons=always";
       grep = "grep --color=auto";
 
       nrs = "sudo nixos-rebuild switch /etc/nixos --impure && source ~/.zshrc";
