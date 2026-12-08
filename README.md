@@ -107,7 +107,7 @@ Shortcuts to useful commands in zsh.
 
 | Alias  | Description                                                     | Full command |
 |--------|-----------------------------------------------------------------|--------------|
-| `ll`   | List files in long format with icons                            | `eza -la --icons` |
+| `ls`   | List files with icons and human-readable sizes                  | `eza -h --icons=always` |
 | `grep` | Enable colored grep output                                      | `grep --color=auto` |
 | `nrs`  | NixOS rebuild with impure mode and reload                       | `sudo nixos-rebuild switch /etc/nixos --impure && source ~/.zshrc` |
 | `hrs`  | Home Manager switch with impure mode and reload                 | `home-manager switch --impure && source ~/.zshrc` |
