@@ -1,0 +1,4 @@
+# Hide that garbage
+.vscode
+.idea
+.direnv
